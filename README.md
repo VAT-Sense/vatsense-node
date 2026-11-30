@@ -273,16 +273,16 @@ await client.validate.check({ vat_number: 'GB288305674' }, { timeout: 5 * 1000 }
 
 ## Available services
 
-| Service            | Description                              |
-| ------------------ | ---------------------------------------- |
-| `client.validate`  | Validate VAT and EORI numbers            |
-| `client.rates`     | VAT/GST rate lookups, price calculations |
-| `client.countries` | Country data and province lookups        |
-| `client.currency`  | Exchange rates and currency conversion   |
-| `client.batches`   | Check many VAT numbers in one batch      |
+| Service                | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `client.validate`      | Validate VAT and EORI numbers                   |
+| `client.rates`         | VAT/GST rate lookups, price calculations        |
+| `client.countries`     | Country data and province lookups               |
+| `client.currency`      | Exchange rates and currency conversion          |
+| `client.batches`       | Check many VAT numbers in one batch             |
 | `client.confirmations` | Look up the record behind a confirmation number |
-| `client.invoice`   | Create and manage VAT-compliant invoices |
-| `client.usage`     | Check your API usage                     |
+| `client.invoice`       | Create and manage VAT-compliant invoices        |
+| `client.usage`         | Check your API usage                            |
 
 ## Documentation
 
