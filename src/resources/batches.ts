@@ -225,6 +225,11 @@ export namespace Batch {
     to_check?: number;
 
     total?: number;
+
+    /**
+     * Always `list`.
+     */
+    object?: string;
   }
 }
 
@@ -308,7 +313,10 @@ export interface BatchListResponse {
 
 export namespace BatchListResponse {
   export interface Data {
-    data: Array<Batch>;
+    /**
+     * The batches on this page, newest first.
+     */
+    batches: Array<Batch>;
 
     has_more: boolean;
 
@@ -330,7 +338,10 @@ export interface BatchResultsResponse {
 
 export namespace BatchResultsResponse {
   export interface Data {
-    data: Array<BatchResult>;
+    /**
+     * The checked rows, in row order.
+     */
+    results: Array<BatchResult>;
 
     has_more: boolean;
 
@@ -338,6 +349,11 @@ export namespace BatchResultsResponse {
      * Pass as `after` for the next page while `has_more` is true.
      */
     next_after?: number | null;
+
+    /**
+     * Always `list`.
+     */
+    object?: string;
   }
 }
 

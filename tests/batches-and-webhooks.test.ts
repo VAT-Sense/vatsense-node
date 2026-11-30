@@ -76,6 +76,25 @@ describe('batches', () => {
     expect(JSON.parse(calls[2]!.body!)).toEqual({ shortfall: 'overage' });
   });
 
+  test('list and results read the rows the API sends', async () => {
+    const { client } = capturingClient((url) =>
+      url.includes('/results') ?
+        json({
+          object: 'list',
+          results: [{ row: 1, vat_number: 'GB288305674', result: 'valid' }],
+          has_more: true,
+          next_after: 1,
+        })
+      : json({ object: 'list', batches: [batch], page: 1, limit: 25, total: 1, has_more: false }),
+    );
+    const list = await client.batches.list();
+    expect(list.data.batches[0]!.id).toBe(batch.id);
+    const page = await client.batches.results(batch.id, { limit: 1 });
+    expect(page.data.results[0]!.result).toBe('valid');
+    expect(page.data.has_more).toBe(true);
+    expect(page.data.next_after).toBe(1);
+  });
+
   test('the CSV report comes back as text', async () => {
     const { client } = capturingClient(
       () => new Response('row,vat_number\n1,GB288305674\n', { headers: { 'Content-Type': 'text/csv' } }),

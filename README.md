@@ -89,7 +89,7 @@ while (!['complete', 'paused', 'expired'].includes(status)) {
 let after = 0;
 while (true) {
   const { data: page } = await client.batches.results(batch.id, { after, limit: 1000 });
-  for (const row of page.data) console.log(row.vat_number, row.result, row.company_name);
+  for (const row of page.results) console.log(row.vat_number, row.result, row.company_name);
   if (!page.has_more) break;
   after = page.next_after!;
 }
