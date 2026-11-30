@@ -63,6 +63,7 @@ import {
   BatchStartParams,
   Batches,
 } from './resources/batches';
+import { Confirmation, ConfirmationResponse, Confirmations } from './resources/confirmations';
 import { Sandbox, SandboxGenerateKeyResponse } from './resources/sandbox';
 import { Usage, UsageRetrieveResponse } from './resources/usage';
 import { Validate, ValidateCheckParams, ValidateCheckResponse } from './resources/validate';
@@ -868,6 +869,10 @@ export class VatSense {
    * Bulk validation: check many VAT numbers in one batch
    */
   batches: API.Batches = new API.Batches(this);
+  /**
+   * Confirmation numbers: the signed record behind each answered check
+   */
+  confirmations: API.Confirmations = new API.Confirmations(this);
 }
 
 VatSense.Rates = Rates;
@@ -878,6 +883,7 @@ VatSense.InvoiceResource = InvoiceResource;
 VatSense.Usage = Usage;
 VatSense.Sandbox = Sandbox;
 VatSense.Batches = Batches;
+VatSense.Confirmations = Confirmations;
 
 export declare namespace VatSense {
   export type RequestOptions = Opts.RequestOptions;
@@ -955,5 +961,11 @@ export declare namespace VatSense {
     type BatchStartParams as BatchStartParams,
     type BatchContinueParams as BatchContinueParams,
     type BatchResultsParams as BatchResultsParams,
+  };
+
+  export {
+    Confirmations as Confirmations,
+    type Confirmation as Confirmation,
+    type ConfirmationResponse as ConfirmationResponse,
   };
 }
