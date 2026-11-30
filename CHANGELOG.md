@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/VAT-Sense/vatsense-node/compare/v0.6.1...v0.7.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#18](https://github.com/VAT-Sense/vatsense-node/issues/18)) ([d2b0929](https://github.com/VAT-Sense/vatsense-node/commit/d2b092971b49a7b9f3b892331e0583be8a9b847a))
+
 ## [0.6.1](https://github.com/VAT-Sense/vatsense-node/compare/v0.6.0...v0.6.1) (2026-11-30)
 
 
