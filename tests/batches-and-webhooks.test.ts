@@ -117,6 +117,36 @@ describe('validate additions', () => {
   });
 });
 
+describe('confirmations', () => {
+  test('confirmation_number is sent on validate', async () => {
+    const { client, calls } = capturingClient(() =>
+      json({ valid: true, confirmation_number: 'VS-TEST-5DBG-PYSH-WD3E' }),
+    );
+    await client.validate.check({ vat_number: 'DE100000016', confirmation_number: true });
+    expect(new URL(calls[0]!.url).searchParams.get('confirmation_number')).toBe('true');
+  });
+
+  test('retrieve reads the record', async () => {
+    const { client, calls } = capturingClient(() =>
+      json({
+        confirmation_number: 'VS-TEST-5DBG-PYSH-WD3E',
+        test: true,
+        kind: 'vat',
+        number: 'DE100000016',
+        valid: true,
+        source: 'vies',
+        format: 2,
+        intact: true,
+      }),
+    );
+    const { data: record } = await client.confirmations.retrieve('VS-TEST-5DBG-PYSH-WD3E');
+    expect(calls[0]!.method).toBe('GET');
+    expect(new URL(calls[0]!.url).pathname).toBe('/confirmations/VS-TEST-5DBG-PYSH-WD3E');
+    expect(record.number).toBe('DE100000016');
+    expect(record.intact).toBe(true);
+  });
+});
+
 describe('webhook signatures', () => {
   const secret = 'whsec_test_secret';
   const payload =

@@ -68,6 +68,18 @@ console.log(response.data.consultation_number);
 
 If you would rather have an answer than wait for a consultation number when VIES is down, send `consultation_optional: true`. Where a national register can confirm the number, you get the answer with no `consultation_number` instead of the `412`.
 
+### Confirmation numbers
+
+Answered checks can carry a `confirmation_number`: VAT Sense's signed, dated record of the check. Your account's request defaults decide whether you get one; pass `confirmation_number: true` (or `false`) to choose for one request. Look a record up later, free:
+
+```ts
+const { data } = await client.validate.check({ vat_number: 'DE100000016', confirmation_number: true });
+
+const { data: record } = await client.confirmations.retrieve(data.confirmation_number!);
+console.log(record.valid, record.source_answered_at);
+console.log(record.intact); // true while the record still matches its signature
+```
+
 ### Check many numbers at once (batches)
 
 A batch checks a list of VAT numbers, as the dashboard's bulk validator does with a file. Batch calls are free and each number checked counts as one request. With a test key the batch is answered from the test numbers and costs nothing.
@@ -261,15 +273,16 @@ await client.validate.check({ vat_number: 'GB288305674' }, { timeout: 5 * 1000 }
 
 ## Available services
 
-| Service            | Description                              |
-| ------------------ | ---------------------------------------- |
-| `client.validate`  | Validate VAT and EORI numbers            |
-| `client.rates`     | VAT/GST rate lookups, price calculations |
-| `client.countries` | Country data and province lookups        |
-| `client.currency`  | Exchange rates and currency conversion   |
-| `client.batches`   | Check many VAT numbers in one batch      |
-| `client.invoice`   | Create and manage VAT-compliant invoices |
-| `client.usage`     | Check your API usage                     |
+| Service                | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `client.validate`      | Validate VAT and EORI numbers                   |
+| `client.rates`         | VAT/GST rate lookups, price calculations        |
+| `client.countries`     | Country data and province lookups               |
+| `client.currency`      | Exchange rates and currency conversion          |
+| `client.batches`       | Check many VAT numbers in one batch             |
+| `client.confirmations` | Look up the record behind a confirmation number |
+| `client.invoice`       | Create and manage VAT-compliant invoices        |
+| `client.usage`         | Check your API usage                            |
 
 ## Documentation
 

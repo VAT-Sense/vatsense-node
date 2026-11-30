@@ -196,6 +196,13 @@ export interface ValidateCheckParams {
   consultation_optional?: boolean | '1' | 'true';
 
   /**
+   * Send `true` to include a `confirmation_number` in this answer, or `false` to
+   * leave it out, whatever your account's request defaults say. Leave it out to
+   * follow the defaults.
+   */
+  confirmation_number?: boolean | '1' | '0' | 'true' | 'false';
+
+  /**
    * The VAT number to validate. Must include the leading 2-character country code
    * (e.g. "GB288305674", "FR12345678901").
    */

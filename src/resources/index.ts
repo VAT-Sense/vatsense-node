@@ -60,6 +60,7 @@ export {
   type BatchContinueParams,
   type BatchResultsParams,
 } from './batches';
+export { Confirmations, type Confirmation, type ConfirmationResponse } from './confirmations';
 export { Sandbox, type SandboxGenerateKeyResponse } from './sandbox';
 export { Usage, type UsageRetrieveResponse } from './usage';
 export { Validate, type ValidateCheckResponse, type ValidateCheckParams } from './validate';
